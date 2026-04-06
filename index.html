@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edukasi Kesehatan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #1a6fb5;
+      --blue-dark: #0d4f8a;
+      --blue-light: #e8f4fd;
+      --green: #27ae60;
+      --white: #ffffff;
+      --text-dark: #1a2a3a;
+      --text-muted: #5a7a9a;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background-color: #0d1b2a;
+      color: var(--text-dark);
+    }
+
+    /* ── HERO BACKGROUND ── */
+    .hero-bg {
+      position: fixed;
+      inset: 0;
+      background: url('image/background.jpg') center center / cover no-repeat;
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 30, 55, 0.72);
+    }
+
+    /* ── WRAPPER ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeInDown 0.7s ease both;
+    }
+
+    .header .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(39, 174, 96, 0.18);
+      border: 1px solid rgba(39, 174, 96, 0.45);
+      color: #5de08a;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .header h1 span {
+      color: #5bc8f5;
+    }
+
+    .header p {
+      font-size: clamp(0.78rem, 3vw, 0.9rem);
+      color: rgba(255,255,255,0.72);
+      font-weight: 300;
+      max-width: 420px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      border-radius: 2px;
+      margin: 14px auto 0;
+    }
+
+    /* ── CARDS ── */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0,0,0,0.08);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card.visible {
+      animation: fadeInUp 0.55s ease forwards;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid rgba(26, 111, 181, 0.1);
+      background: linear-gradient(135deg, #f0f8ff 0%, #e8f4fd 100%);
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .card-icon.blue  { background: linear-gradient(135deg, #1a6fb5, #0d4f8a); }
+    .card-icon.green { background: linear-gradient(135deg, #27ae60, #1e8449); }
+    .card-icon.teal  { background: linear-gradient(135deg, #0891b2, #0e7490); }
+
+    .card-title {
+      font-size: clamp(0.88rem, 3.5vw, 1rem);
+      font-weight: 600;
+      color: var(--blue-dark);
+      line-height: 1.3;
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+    }
+
+    /* ── RESPONSIVE VIDEO (16:9) ── */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 */
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d1b2a;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ── PDF SECTION ── */
+    .pdf-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(26, 111, 181, 0.15);
+    }
+
+    /* PDF embed (desktop) */
+    .pdf-embed {
+      display: block;
+      width: 100%;
+      height: 420px;
+      border: none;
+    }
+
+    /* PDF button (mobile fallback) */
+    .pdf-btn {
+      display: none;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s;
+    }
+
+    .pdf-btn:active { opacity: 0.85; }
+
+    .pdf-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* On small screens, hide embed and show button */
+    @media (max-width: 520px) {
+      .pdf-embed { display: none; }
+      .pdf-btn   { display: block; }
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 36px;
+      text-align: center;
+      animation: fadeInUp 0.7s ease 0.4s both;
+    }
+
+    .footer-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 20px 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .footer-profil {
+      width: 72%;
+      max-width: 302px;
+      height: auto;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.45);
+      margin-bottom: 14px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    .footer-group {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.9);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .footer-label {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .footer-names {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .footer-divider {
+      width: 32px;
+      height: 2px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 1px;
+      margin: 12px auto;
+    }
+
+    .footer-copy {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 10px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background with dark overlay -->
+  <div class="hero-bg"></div>
+
+  <div class="wrapper">
+
+    <!-- ── HEADER ── -->
+    <header class="header">
+      <div class="badge">🎓 Co-Ners RPL Unisa 2026</div>
+      <h1>Edukasi <span>Kesehatan</span></h1>
+      <p>Materi Edukasi untuk Pencegahan dan Keselamatan Pasien</p>
+      <div class="divider"></div>
+    </header>
+
+    <!-- ── CARDS ── -->
+    <div class="cards">
+
+      <!-- Card 1: Video Pencegahan Resiko Jatuh -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon blue">🛡️</div>
+          <div class="card-title">Pencegahan Resiko Jatuh</div>
+        </div>
+        <div class="card-body">
+          <div class="video-wrap">
+            <!--
+              GANTI LINK VIDEO 1 DI SINI
+              Contoh: src="https://www.youtube.com/embed/VIDEO_ID_1"
+              Ganti VIDEO_ID_1 dengan ID video YouTube Anda
+            -->
+            <iframe
+              src="https://www.youtube.com/embed/ZuqoTmcwBxk?si=VjGGwJY0lCOZDfC_"
+              title="Pencegahan Resiko Jatuh"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Video 5 Momen Cuci Tangan -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon green">🤲</div>
+          <div class="card-title">5 Momen Cuci Tangan yang Benar</div>
+        </div>
+        <div class="card-body">
+          <div class="video-wrap">
+            <!--
+              GANTI LINK VIDEO 2 DI SINI
+              Contoh: src="https://www.youtube.com/embed/VIDEO_ID_2"
+              Ganti VIDEO_ID_2 dengan ID video YouTube Anda
+            -->
+            <iframe
+              src="https://www.youtube.com/embed/2ldJc43QzPw?si=9nBb5ti6jKM2ZAbi"
+              title="5 Momen Cuci Tangan yang Benar"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Materi PDF -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon teal">📄</div>
+          <div class="card-title">Materi PDF Edukasi</div>
+        </div>
+        <div class="card-body">
+          <div class="pdf-wrap">
+            <!--
+              GANTI LINK PDF DI SINI (untuk tampilan desktop)
+              Contoh: src="https://drive.google.com/file/d/FILE_ID/preview"
+              atau src="materi-edukasi.pdf"
+            -->
+            <iframe
+              class="pdf-embed"
+              src="https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF1"
+              title="Materi PDF Edukasi"
+              loading="lazy">
+            </iframe>
+
+            <!--
+              GANTI LINK PDF DI SINI JUGA (untuk tombol mobile)
+              Ganti href dengan URL langsung ke file PDF Anda
+            -->
+            <a
+              class="pdf-btn"
+              href="https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF1"
+              target="_blank"
+              rel="noopener noreferrer">
+              📥 Lihat / Unduh PDF
+            </a>
+          </div>
+          <p class="pdf-note">Tap tombol di atas untuk membuka materi PDF</p>
+        </div>
+      </div>
+
+    </div><!-- /.cards -->
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+      <div class="footer-card">
+
+        <!-- Foto Profil Kelompok -->
+        <img src="image/profil.jpg" alt="Foto Profil Kelompok" class="footer-profil" />
+
+        <div class="footer-label">Kelompok</div>
+        <div class="footer-group">Co-Ners RPL Unisa 2026</div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-label">Di Susun Oleh</div>
+        <div class="footer-names">
+          Rohmiasih<br>
+          Ramadhan Trisasongko<br>
+          Hesty Atmana Sari<br>
+          Chotimatul Bariroh<br>
+          Entin Muryanti<br>
+          Erni Purwati<br>
+          Inti Nur Rohmah
+        </div>
+
+        <div class="footer-copy">© 2026 · Edukasi Kesehatan Pasien</div>
+      </div>
+    </footer>
+
+  </div><!-- /.wrapper -->
+
+  <script>
+    // Fade-in cards on scroll (IntersectionObserver)
+    const cards = document.querySelectorAll('.card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger delay per card
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 120);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+
+</body>
+</html>
