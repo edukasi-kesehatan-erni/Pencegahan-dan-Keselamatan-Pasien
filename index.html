@@ -226,10 +226,10 @@
       text-align: center;
     }
 
-    /* On small screens, hide embed and show button */
+    /* On small screens, show both embed and button */
     @media (max-width: 520px) {
-      .pdf-embed { display: none; }
-      .pdf-btn   { display: block; }
+      .pdf-embed { display: block; height: 500px; }
+      .pdf-btn   { display: block; margin-top: 10px; }
     }
 
     /* ── FOOTER ── */
@@ -366,7 +366,7 @@
               Ganti VIDEO_ID_2 dengan ID video YouTube Anda
             -->
             <iframe
-              src="https://www.youtube.com/embed/2ldJc43QzPw?si=9nBb5ti6jKM2ZAbi"
+              src="https://www.youtube.com/embed/xpDYwZsUa4Q?si=9V_N3Y903kqeL_0a"
               title="5 Momen Cuci Tangan yang Benar"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
@@ -381,7 +381,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-icon teal">📄</div>
-          <div class="card-title">Materi PDF Edukasi</div>
+          <div class="card-title">PEMILAHAN SAMPAH DIRUMAH SAKIT</div>
         </div>
         <div class="card-body">
           <div class="pdf-wrap">
@@ -392,18 +392,14 @@
             -->
             <iframe
               class="pdf-embed"
-              src="https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF1"
+              src="https://drive.google.com/file/d/1KZheXMe_jea5yM_ynUDsKz_HONIK5xui/preview"
               title="Materi PDF Edukasi"
               loading="lazy">
             </iframe>
 
-            <!--
-              GANTI LINK PDF DI SINI JUGA (untuk tombol mobile)
-              Ganti href dengan URL langsung ke file PDF Anda
-            -->
             <a
               class="pdf-btn"
-              href="https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF1"
+              href="https://drive.google.com/file/d/1KZheXMe_jea5yM_ynUDsKz_HONIK5xui/view"
               target="_blank"
               rel="noopener noreferrer">
               📥 Lihat / Unduh PDF
